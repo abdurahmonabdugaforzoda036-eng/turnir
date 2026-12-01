@@ -1,0 +1,1032 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Золотой Кубок — Футбольный турнир</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --a1: #2a0a14;
+    --a2: #e03a3e;
+    --a3: #ffb347;
+    --gold: #ffd25e;
+    --g2: #fff0b8;
+    --txt: #fff8ea;
+    color-scheme: dark;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Manrope', Arial, sans-serif;
+    font-weight: 700;
+    color: var(--txt);
+    background: var(--a1);
+    transition: background 0.6s ease;
+    overflow-x: hidden;
+  }
+
+  /* Анимированные размытые круги на фоне */
+  .bg {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .bg i {
+    position: absolute;
+    width: 70vmax;
+    height: 70vmax;
+    border-radius: 50%;
+    filter: blur(75px);
+    opacity: 0.55;
+    animation: floatOrb 18s ease-in-out infinite alternate;
+    transition: background 0.6s ease;
+  }
+
+  .bg i:nth-child(1) {
+    background: var(--a2);
+    left: -25vmax;
+    top: -20vmax;
+  }
+
+  .bg i:nth-child(2) {
+    background: var(--a3);
+    right: -30vmax;
+    top: 30vh;
+    animation-delay: -6s;
+    opacity: 0.4;
+  }
+
+  .bg i:nth-child(3) {
+    background: var(--a2);
+    left: 10vw;
+    bottom: -35vmax;
+    animation-delay: -11s;
+    opacity: 0.35;
+  }
+
+  @keyframes floatOrb {
+    to { transform: translate(8vmax, 6vmax) scale(1.15); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bg i, h1 { animation: none; }
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 14px 64px;
+  }
+
+  /* Заголовки в стиле Bebas Neue с золотым переливом */
+  h1, h2 {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    margin: 0;
+  }
+
+  h1 {
+    font-size: clamp(46px, 14vw, 90px);
+    line-height: 0.93;
+    text-align: center;
+    background: linear-gradient(100deg, #b8860b, #ffe27a, #fff6c8, #e2a712, #ffe27a, #b8860b);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmerGold 6s linear infinite;
+    filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.5));
+  }
+
+  @keyframes shimmerGold {
+    to { background-position: -250% 0; }
+  }
+
+  h2 {
+    font-size: 32px;
+    margin: 18px 6px 8px;
+    color: var(--gold);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  }
+
+  .by {
+    text-align: center;
+    color: var(--g2);
+    margin: 8px 0 8px;
+    font-size: 14px;
+  }
+
+  .chips {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 8px 0 12px;
+    font-size: 13px;
+  }
+
+  /* Стеклянный эффект (Glassmorphism) */
+  .glass, .pill, input, select, textarea, .card {
+    background: rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+
+  .card {
+    border-radius: 26px;
+    padding: 15px;
+    margin: 10px 0;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 999px;
+    padding: 6px 14px;
+  }
+
+  .ad {
+    border-radius: 999px;
+    padding: 13px 20px;
+    text-align: center;
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 23px;
+    letter-spacing: 0.06em;
+    color: var(--g2);
+  }
+
+  /* Навигация */
+  nav {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin: 14px 0;
+    padding: 4px 2px;
+    scrollbar-width: none;
+  }
+
+  nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  button {
+    font: inherit;
+    color: var(--txt);
+    cursor: pointer;
+  }
+
+  nav button, .btn {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 11px 18px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: transform 0.15s ease, background 0.25s ease;
+  }
+
+  nav button:active, .btn:active {
+    transform: scale(0.95);
+  }
+
+  nav button.on, .btn.go {
+    background: linear-gradient(135deg, var(--gold), #ff9d2e);
+    color: #2a1500;
+    border-color: transparent;
+    box-shadow: 0 0 22px rgba(255, 210, 94, 0.55);
+  }
+
+  .btn.ghost {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  input, select, textarea {
+    font: inherit;
+    color: var(--txt);
+    border-radius: 999px;
+    padding: 12px 16px;
+    width: 100%;
+    margin: 5px 0;
+    outline: none;
+  }
+
+  textarea {
+    border-radius: 22px;
+    resize: vertical;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+  }
+
+  select option {
+    color: #000;
+  }
+
+  .row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .row > * {
+    flex: 1;
+    min-width: 120px;
+  }
+
+  /* Таблицы */
+  .scroll {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+
+  th, td {
+    padding: 10px 6px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  td.n, th.n {
+    text-align: left;
+  }
+
+  th {
+    color: var(--gold);
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    letter-spacing: 0.05em;
+  }
+
+  tr.t1 td {
+    color: var(--gold);
+    font-size: 16px;
+  }
+
+  .pts {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 24px;
+    color: var(--gold);
+  }
+
+  /* Сетка команд и логотипы */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 10px;
+  }
+
+  .team {
+    text-align: center;
+  }
+
+  .logo {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    border: 2px dashed var(--gold);
+    display: grid;
+    place-items: center;
+    font-size: 36px;
+    color: var(--gold);
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  .logo:hover {
+    transform: scale(1.04);
+  }
+
+  .logo img, .logo svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .mini {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+
+  .mini img, .mini svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .x {
+    background: none;
+    border: 0;
+    color: #ff8a8a;
+    font-size: 22px;
+    padding: 0 6px;
+    line-height: 1;
+  }
+
+  /* Карточки матчей */
+  .sc {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 34px;
+    color: var(--gold);
+    white-space: nowrap;
+    padding: 0 4px;
+  }
+
+  .m {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .m-side {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .m-side.r {
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .m-side.r .mini {
+    margin-right: 0;
+    margin-left: 8px;
+  }
+
+  .m-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sm {
+    font-size: 13px;
+    color: var(--g2);
+    font-weight: 500;
+    margin-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .empty {
+    color: var(--g2);
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .tag {
+    font-size: 12px;
+    background: var(--gold);
+    color: #2a1500;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-weight: 800;
+  }
+
+  /* Выбор лиги */
+  .lg {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 8px;
+    margin: 8px 0;
+  }
+
+  .lg button {
+    border-radius: 20px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-weight: 800;
+    text-align: left;
+  }
+
+  .lg button.on {
+    background: linear-gradient(135deg, var(--gold), #ff9d2e);
+    color: #2a1500;
+    border-color: transparent;
+  }
+
+  summary {
+    cursor: pointer;
+    color: var(--gold);
+    user-select: none;
+  }
+
+  /* Всплывающее уведомление */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(20, 12, 16, 0.92);
+    color: var(--txt);
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+    z-index: 30;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="bg"><i></i><i></i><i></i></div>
+
+<main>
+  <h1 id="tName"></h1>
+  <div class="by" id="tBy"></div>
+  <div class="chips" id="chips"></div>
+  <div class="ad glass" id="tAd"></div>
+  <nav id="nav"></nav>
+  <section id="view"></section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// Все 14 лиг с флагами/иконками и индивидуальной цветовой палитрой
+var LG = {
+  laliga:  ['Ла Лига', '🇪🇸', '#2a0a14', '#e03a3e', '#ffb347'],
+  premier: ['Премьер-лига Англии', '🏴', '#220028', '#7a1fa2', '#00ff85'],
+  seriea:  ['Серия А', '🇮🇹', '#04122e', '#1a5fd0', '#38d6ff'],
+  bundes:  ['Бундеслига', '🇩🇪', '#1c0508', '#d4161d', '#ffd400'],
+  ligue1:  ['Лига 1', '🇫🇷', '#0a1030', '#2b5cff', '#ff4d6d'],
+  ucl:     ['Лига чемпионов', '⭐', '#050f33', '#1c3fb0', '#8fb8ff'],
+  uel:     ['Лига Европы', '🟠', '#1f0e00', '#e86a00', '#ffd08a'],
+  rpl:     ['Российская Премьер-лига', '🇷🇺', '#0a1530', '#1f4fc8', '#e8353d'],
+  saudi:   ['Саудовская лига', '🇸🇦', '#021a0f', '#0c8a4f', '#e6d27a'],
+  acl:     ['Лига чемпионов Азии', '🌏', '#14061f', '#8a2be2', '#ff7ab8'],
+  caf:     ['Лига чемпионов КАФ', '🌍', '#1d1000', '#c77700', '#3ddc84'],
+  libert:  ['Кубок Либертадорес', '🌎', '#00131f', '#007aa8', '#ffd34d'],
+  mls:     ['MLS', '🇺🇸', '#08122a', '#1d3f9a', '#ff5a5a'],
+  wc:      ['Чемпионат мира', '🏆', '#07141a', '#0b7f6a', '#ffd25e']
+};
+
+var KEY = 'golden_cup_turnir_v1';
+
+// Генерация стильных векторных SVG-эмблем для стартовых команд
+function makeShieldSvg(c1, c2, text) {
+  return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+    '<defs><linearGradient id="g_' + text + '" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0%" stop-color="' + c1 + '"/>' +
+      '<stop offset="100%" stop-color="' + c2 + '"/>' +
+    '</linearGradient></defs>' +
+    '<circle cx="50" cy="50" r="48" fill="url(#g_' + text + ')"/>' +
+    '<path d="M50 14 L80 26 V52 C80 71 66 83 50 89 C34 83 20 71 20 52 V26 Z" fill="rgba(0,0,0,0.28)" stroke="#ffd25e" stroke-width="3.5"/>' +
+    '<text x="50" y="59" text-anchor="middle" fill="#fff8ea" font-family="Bebas Neue, Impact, sans-serif" font-size="28" letter-spacing="1">' + text + '</text>' +
+  '</svg>';
+}
+
+// Готовый, полностью заполненный турнир «Золотой Кубок» от создателя «Абду»
+function defaultState() {
+  return {
+    name: 'Золотой Кубок',
+    creator: 'Абду',
+    league: 'laliga',
+    ad: 'Главный турнир сезона • Финал уже в это воскресенье',
+    teams: [
+      { id: 't1', name: 'Реал Мадрид', svg: makeShieldSvg('#1e3c72', '#2a5298', 'RMA'), logo: '' },
+      { id: 't2', name: 'Барселона', svg: makeShieldSvg('#8e0e00', '#1f1c18', 'FCB'), logo: '' },
+      { id: 't3', name: 'Атлетико', svg: makeShieldSvg('#cb2d3e', '#1a2a6c', 'ATM'), logo: '' },
+      { id: 't4', name: 'Манчестер Сити', svg: makeShieldSvg('#2980b9', '#6dd5fa', 'MCI'), logo: '' },
+      { id: 't5', name: 'Бавария', svg: makeShieldSvg('#b31217', '#e52d27', 'FCB'), logo: '' },
+      { id: 't6', name: 'Аль-Хиляль', svg: makeShieldSvg('#0f2027', '#2c5364', 'HIL'), logo: '' }
+    ],
+    matches: [
+      { id: 'm1', h: 't1', a: 't3', hs: 3, as: 1, st: 'league', sh: 'Али:2, Омар', sa: 'Руслан', d: '10 мая' },
+      { id: 'm2', h: 't2', a: 't4', hs: 2, as: 2, st: 'league', sh: 'Тимур:2', sa: 'Марат, Дамир', d: '11 мая' },
+      { id: 'm3', h: 't5', a: 't6', hs: 4, as: 1, st: 'league', sh: 'Карим:2, Саид, Ислам', sa: 'Юсуф', d: '12 мая' },
+      { id: 'm4', h: 't1', a: 't2', hs: 2, as: 1, st: 'league', sh: 'Али, Омар', sa: 'Тимур', d: '14 мая' },
+      { id: 'm5', h: 't4', a: 't5', hs: 1, as: 3, st: 'league', sh: 'Марат', sa: 'Карим:2, Саид', d: '15 мая' },
+      { id: 'm6', h: 't3', a: 't6', hs: 2, as: 0, st: 'league', sh: 'Руслан:2', sa: '', d: '16 мая' },
+      { id: 'm7', h: 't1', a: 't5', hs: 3, as: 2, st: 'playoff', sh: 'Али:2, Саид', sa: 'Карим:2', d: '18 мая' }
+    ],
+    news: [
+      { id: 'n1', d: '18 мая', t: 'Полуфинал плей-офф! «Реал Мадрид» в драматичном матче обыграл «Баварию» со счётом 3:2 и вышел в финал Золотого Кубка.' },
+      { id: 'n2', d: '16 мая', t: 'Завершился групповой этап! В гонке бомбардиров лидируют Али и Карим — у обоих по 5 забитых мячей.' },
+      { id: 'n3', d: '10 мая', t: 'Турнир «Золотой Кубок» официально стартовал! Следите за расписанием, таблицей и результатами онлайн.' }
+    ]
+  };
+}
+
+var S = defaultState();
+var tab = 'table';
+var logoFor = null;
+var toastTimer = null;
+
+// Подгружаем сохранённое состояние из localStorage
+try {
+  var raw = localStorage.getItem(KEY);
+  if (raw) {
+    S = Object.assign(defaultState(), JSON.parse(raw));
+  }
+} catch (e) {}
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(S));
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function() {
+    el.classList.remove('show');
+  }, 2200);
+}
+
+function esc(t) {
+  return String(t == null ? '' : t).replace(/[&<>"']/g, function(c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+function uid() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+function team(id) {
+  return S.teams.find(function(t) { return t.id === id; }) || { name: '?', svg: '', logo: '' };
+}
+
+function miniLogo(t) {
+  if (t.logo) {
+    return '<span class="mini"><img src="' + esc(t.logo) + '" alt=""></span>';
+  }
+  if (t.svg) {
+    return '<span class="mini">' + t.svg + '</span>';
+  }
+  return '<span class="mini" style="background:rgba(255,255,255,0.12);font-size:14px">⚽</span>';
+}
+
+var TABS = [
+  ['table', 'Таблица'],
+  ['matches', 'Матчи'],
+  ['scorers', 'Бомбардиры'],
+  ['teams', 'Команды'],
+  ['news', 'Новости'],
+  ['set', 'Лига']
+];
+
+function head() {
+  var L = LG[S.league] || LG.laliga;
+  var r = document.documentElement.style;
+  r.setProperty('--a1', L[2]);
+  r.setProperty('--a2', L[3]);
+  r.setProperty('--a3', L[4]);
+
+  document.getElementById('tName').textContent = S.name;
+  document.getElementById('tBy').textContent = 'Создатель турнира: ' + S.creator;
+  document.getElementById('tAd').textContent = S.ad;
+  document.title = S.name + ' — Футбольный турнир';
+
+  document.getElementById('chips').innerHTML =
+    '<span class="pill glass">' + L[1] + ' ' + esc(L[0]) + '</span>' +
+    '<span class="pill glass">Команд: ' + S.teams.length + '</span>' +
+    '<span class="pill glass">Матчей: ' + S.matches.length + '</span>';
+
+  document.getElementById('nav').innerHTML = TABS.map(function(t) {
+    return '<button class="' + (tab === t[0] ? 'on' : '') + '" data-t="' + t[0] + '">' + t[1] + '</button>';
+  }).join('');
+}
+
+function standings() {
+  var r = {};
+  S.teams.forEach(function(t) {
+    r[t.id] = { id: t.id, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 };
+  });
+
+  S.matches.filter(function(m) { return m.st === 'league' && r[m.h] && r[m.a]; }).forEach(function(m) {
+    var h = r[m.h];
+    var a = r[m.a];
+    h.p++; a.p++;
+    h.gf += m.hs; h.ga += m.as;
+    a.gf += m.as; a.ga += m.hs;
+    if (m.hs > m.as) {
+      h.w++; a.l++; h.pts += 3;
+    } else if (m.hs < m.as) {
+      a.w++; h.l++; a.pts += 3;
+    } else {
+      h.d++; a.d++; h.pts++; a.pts++;
+    }
+  });
+
+  return Object.keys(r).map(function(k) { return r[k]; }).sort(function(x, y) {
+    return y.pts - x.pts || (y.gf - y.ga) - (x.gf - x.ga) || y.gf - x.gf;
+  });
+}
+
+function parseSc(s) {
+  var o = [];
+  String(s || '').split(',').forEach(function(p) {
+    p = p.trim();
+    if (!p) return;
+    var b = p.split(':');
+    var n = b[0].trim();
+    var g = parseInt(b[1], 10) || 1;
+    if (n) o.push({ n: n, g: Math.max(1, g) });
+  });
+  return o;
+}
+
+function scorers() {
+  var map = {};
+  S.matches.forEach(function(m) {
+    [[m.sh, m.h], [m.sa, m.a]].forEach(function(pr) {
+      parseSc(pr[0]).forEach(function(s) {
+        var k = s.n.toLowerCase() + '|' + pr[1];
+        if (!map[k]) map[k] = { n: s.n, t: pr[1], g: 0, per: [] };
+        map[k].g += s.g;
+        map[k].per.push(s.g);
+      });
+    });
+  });
+
+  return Object.keys(map).map(function(k) { return map[k]; }).sort(function(a, b) {
+    return b.g - a.g;
+  }).slice(0, 10);
+}
+
+var MED = ['🥇', '🥈', '🥉'];
+
+function vTable() {
+  var st = standings();
+  if (!st.length) {
+    return '<div class="card empty">Пока нет команд. Откройте «Команды» и добавьте первую.</div>';
+  }
+  return '<h2>Турнирная таблица</h2><div class="card scroll"><table>' +
+    '<tr><th>#</th><th class="n">Команда</th><th>И</th><th>В</th><th>Н</th><th>П</th><th>Мячи</th><th>О</th></tr>' +
+    st.map(function(r, i) {
+      var t = team(r.id);
+      return '<tr class="' + (i === 0 ? 't1' : '') + '">' +
+        '<td>' + (MED[i] || (i + 1)) + '</td>' +
+        '<td class="n">' + miniLogo(t) + esc(t.name) + '</td>' +
+        '<td>' + r.p + '</td><td>' + r.w + '</td><td>' + r.d + '</td><td>' + r.l + '</td>' +
+        '<td>' + r.gf + ':' + r.ga + '</td>' +
+        '<td class="pts">' + r.pts + '</td>' +
+      '</tr>';
+    }).join('') +
+  '</table></div>';
+}
+
+function opts(selIndex) {
+  return S.teams.map(function(t, i) {
+    return '<option value="' + esc(t.id) + '"' + (i === selIndex ? ' selected' : '') + '>' + esc(t.name) + '</option>';
+  }).join('');
+}
+
+function vMatches() {
+  var f = '';
+  if (S.teams.length < 2) {
+    f = '<div class="card empty">Добавьте минимум две команды для создания матчей.</div>';
+  } else {
+    f = '<details class="card"><summary>+ Добавить новый матч</summary>' +
+      '<div style="margin-top:10px">' +
+        '<div class="row"><select id="mh">' + opts(0) + '</select><select id="ma">' + opts(1) + '</select></div>' +
+        '<div class="row"><input id="mhs" type="number" min="0" placeholder="Голы хозяев"><input id="mas" type="number" min="0" placeholder="Голы гостей"></div>' +
+        '<select id="mst"><option value="league">Лига</option><option value="playoff">Плей-офф</option></select>' +
+        '<input id="msh" placeholder="Забили хозяева: Али:2, Омар">' +
+        '<input id="msa" placeholder="Забили гости: Руслан, Тимур:2">' +
+        '<button class="btn go" id="addM" style="width:100%;margin-top:6px">Добавить матч</button>' +
+      '</div></details>';
+  }
+
+  var list = S.matches.slice().reverse().map(function(m) {
+    var h = team(m.h);
+    var a = team(m.a);
+    var sc = parseSc(m.sh).concat(parseSc(m.sa)).map(function(s) {
+      return esc(s.n) + (s.g > 1 ? ' ×' + s.g : '');
+    }).join(', ');
+
+    return '<div class="card">' +
+      '<div class="m">' +
+        '<div class="m-side">' + miniLogo(h) + '<span class="m-name">' + esc(h.name) + '</span></div>' +
+        '<span class="sc">' + m.hs + ' : ' + m.as + '</span>' +
+        '<div class="m-side r"><span class="m-name">' + esc(a.name) + '</span>' + miniLogo(a) + '</div>' +
+        '<button class="x" data-dm="' + esc(m.id) + '" title="Удалить матч">×</button>' +
+      '</div>' +
+      '<div class="sm">' +
+        '<span><span class="tag">' + (m.st === 'playoff' ? 'Плей-офф' : 'Лига') + '</span> ' + (sc ? 'Голы: ' + sc : '') + '</span>' +
+        '<span>' + esc(m.d || '') + '</span>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  return '<h2>Матчи</h2>' + f + (list || '<div class="card empty">Матчей пока нет.</div>');
+}
+
+function vScorers() {
+  var s = scorers();
+  if (!s.length) {
+    return '<h2>Бомбардиры</h2><div class="card empty">Голы появятся после первых матчей.</div>';
+  }
+  return '<h2>Топ-10 бомбардиров</h2><div class="card scroll"><table>' +
+    '<tr><th>#</th><th class="n">Игрок</th><th class="n">Команда</th><th>Голы</th><th>По матчам</th></tr>' +
+    s.map(function(r, i) {
+      var t = team(r.t);
+      return '<tr class="' + (i === 0 ? 't1' : '') + '">' +
+        '<td>' + (MED[i] || (i + 1)) + '</td>' +
+        '<td class="n">' + esc(r.n) + '</td>' +
+        '<td class="n">' + miniLogo(t) + esc(t.name) + '</td>' +
+        '<td class="pts">' + r.g + '</td>' +
+        '<td>' + r.per.join(' + ') + '</td>' +
+      '</tr>';
+    }).join('') +
+  '</table></div>';
+}
+
+function vTeams() {
+  return '<h2>Команды (' + S.teams.length + ')</h2>' +
+    '<div class="card">' +
+      '<div class="row">' +
+        '<input id="tn" placeholder="Название новой команды">' +
+        '<button class="btn go" id="addT" style="flex:0 0 auto">Добавить</button>' +
+      '</div>' +
+      '<div class="sm" style="margin-top:4px">Нажмите на эмблему команды, чтобы загрузить своё фото логотипа</div>' +
+    '</div>' +
+    '<div class="grid">' +
+      S.teams.map(function(t) {
+        var emblem = t.logo
+          ? '<img src="' + esc(t.logo) + '" alt="">'
+          : (t.svg ? t.svg : '+');
+        return '<div class="card team">' +
+          '<div class="logo" data-lg="' + esc(t.id) + '">' + emblem + '</div>' +
+          '<div>' + esc(t.name) + '</div>' +
+          '<button class="x" data-dt="' + esc(t.id) + '" title="Удалить команду">×</button>' +
+        '</div>';
+      }).join('') +
+    '</div>' +
+    '<input type="file" id="file" accept="image/*" hidden>';
+}
+
+function vNews() {
+  return '<h2>Новости турнира</h2>' +
+    '<details class="card"><summary>+ Опубликовать новость</summary>' +
+      '<div style="margin-top:8px">' +
+        '<textarea id="nt" rows="3" placeholder="Сообщение для участников турнира"></textarea>' +
+        '<button class="btn go" id="addN" style="margin-top:6px">Опубликовать</button>' +
+      '</div>' +
+    '</details>' +
+    (S.news.slice().reverse().map(function(n) {
+      return '<div class="card">' +
+        '<div class="sm" style="margin-top:0;margin-bottom:6px">' +
+          '<span>' + esc(n.d) + '</span>' +
+          '<button class="x" data-dn="' + esc(n.id) + '" title="Удалить новость">×</button>' +
+        '</div>' +
+        '<div>' + esc(n.t).replace(/\n/g, '<br>') + '</div>' +
+      '</div>';
+    }).join('') || '<div class="card empty">Пока нет сообщений.</div>');
+}
+
+function vSet() {
+  var th = '<div class="lg">' + Object.keys(LG).map(function(k) {
+    return '<button class="' + (S.league === k ? 'on' : '') + '" data-lg2="' + k + '">' +
+      LG[k][1] + ' ' + esc(LG[k][0]) +
+    '</button>';
+  }).join('') + '</div>';
+
+  return '<h2>Лига и оформление</h2>' + th +
+    '<div class="card">' +
+      'Название турнира<input id="sn" value="' + esc(S.name) + '">' +
+      'Создатель турнира<input id="sc" value="' + esc(S.creator) + '">' +
+      'Рекламный баннер<input id="sa" value="' + esc(S.ad) + '">' +
+      '<div class="row" style="margin-top:8px">' +
+        '<button class="btn go" id="saveS">Сохранить</button>' +
+        '<button class="btn ghost" id="resetDemo" style="flex:0 0 auto">Сбросить к демо-данным</button>' +
+      '</div>' +
+    '</div>';
+}
+
+function render() {
+  head();
+  document.getElementById('view').innerHTML = {
+    table: vTable,
+    matches: vMatches,
+    scorers: vScorers,
+    teams: vTeams,
+    news: vNews,
+    set: vSet
+  }[tab]();
+}
+
+document.addEventListener('click', function(e) {
+  var el = e.target.closest('button, .logo');
+  if (!el) return;
+  var d = el.dataset;
+
+  if (d.t) {
+    tab = d.t;
+    render();
+    return;
+  }
+
+  if (d.lg2) {
+    S.league = d.lg2;
+    save();
+    render();
+    showToast('Выбрана лига: ' + LG[d.lg2][0]);
+    return;
+  }
+
+  if (el.id === 'addT') {
+    var n = document.getElementById('tn').value.trim();
+    if (n) {
+      var abbr = n.replace(/[^a-zа-яё0-9]/gi, '').slice(0, 3).toUpperCase() || 'FC';
+      var palette = [
+        ['#1e3c72', '#2a5298'],
+        ['#8e0e00', '#1f1c18'],
+        ['#134e5e', '#71b280'],
+        ['#4b134f', '#c94b4b']
+      ];
+      var col = palette[S.teams.length % palette.length];
+      S.teams.push({
+        id: uid(),
+        name: n,
+        svg: makeShieldSvg(col[0], col[1], abbr),
+        logo: ''
+      });
+      save();
+      render();
+      showToast('Команда добавлена');
+    }
+    return;
+  }
+
+  if (d.dt) {
+    S.teams = S.teams.filter(function(t) { return t.id !== d.dt; });
+    S.matches = S.matches.filter(function(m) { return m.h !== d.dt && m.a !== d.dt; });
+    save();
+    render();
+    showToast('Команда удалена');
+    return;
+  }
+
+  if (d.lg) {
+    logoFor = d.lg;
+    document.getElementById('file').click();
+    return;
+  }
+
+  if (el.id === 'addM') {
+    var h = document.getElementById('mh').value;
+    var a = document.getElementById('ma').value;
+    if (h === a) {
+      showToast('Выберите две разные команды');
+      return;
+    }
+    var dateStr = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+    S.matches.push({
+      id: uid(),
+      h: h,
+      a: a,
+      hs: Math.max(0, parseInt(document.getElementById('mhs').value, 10) || 0),
+      as: Math.max(0, parseInt(document.getElementById('mas').value, 10) || 0),
+      st: document.getElementById('mst').value,
+      sh: document.getElementById('msh').value.trim(),
+      sa: document.getElementById('msa').value.trim(),
+      d: dateStr
+    });
+    save();
+    render();
+    showToast('Матч добавлен');
+    return;
+  }
+
+  if (d.dm) {
+    S.matches = S.matches.filter(function(m) { return m.id !== d.dm; });
+    save();
+    render();
+    showToast('Матч удалён');
+    return;
+  }
+
+  if (el.id === 'addN') {
+    var t = document.getElementById('nt').value.trim();
+    if (t) {
+      var nd = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+      S.news.push({ id: uid(), t: t, d: nd });
+      save();
+      render();
+      showToast('Новость опубликована');
+    }
+    return;
+  }
+
+  if (d.dn) {
+    S.news = S.news.filter(function(n) { return n.id !== d.dn; });
+    save();
+    render();
+    return;
+  }
+
+  if (el.id === 'saveS') {
+    S.name = document.getElementById('sn').value.trim() || 'Золотой Кубок';
+    S.creator = document.getElementById('sc').value.trim() || 'Абду';
+    S.ad = document.getElementById('sa').value.trim() || 'Главный турнир сезона';
+    save();
+    render();
+    showToast('Настройки сохранены');
+    return;
+  }
+
+  if (el.id === 'resetDemo') {
+    S = defaultState();
+    save();
+    render();
+    showToast('Демо-данные восстановлены');
+  }
+});
+
+// Загрузка и квадратная обрезка логотипа команды (160x160)
+document.addEventListener('change', function(e) {
+  if (e.target.id !== 'file' || !e.target.files[0]) return;
+  var r = new FileReader();
+  r.onload = function() {
+    var im = new Image();
+    im.onload = function() {
+      var c = document.createElement('canvas');
+      c.width = c.height = 160;
+      var x = c.getContext('2d');
+      var s = Math.min(im.width, im.height);
+      x.drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 160, 160);
+      var t = S.teams.find(function(item) { return item.id === logoFor; });
+      if (t) {
+        t.logo = c.toDataURL('image/jpeg', 0.85);
+        save();
+        render();
+        showToast('Логотип обновлён');
+      }
+    };
+    im.src = r.result;
+  };
+  r.readAsDataURL(e.target.files[0]);
+  e.target.value = '';
+});
+
+render();
+</script>
+</body>
+</html>
+```
